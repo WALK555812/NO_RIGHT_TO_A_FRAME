@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NO RIGHT TO A FRAME — Virtual Exhibition by Zakhar Stepanov</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #141414;
+  --bg2: #222222;
+  --bg3: #2b2b2b;
+  --fg: #e9e4da;
+  --mute: #9a968d;
+  --line: #3e3e3e;
+  --kraft: #c8b598;
+  --red: #b8332a;
+  --red-hover: #d13b31;
+  --hf: "Oswald", Impact, "Arial Narrow", sans-serif;
+  --mf: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --bf: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--bf);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-lang="en"] .ru { display: none !important; }
+html[data-lang="ru"] .en { display: none !important; }
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(20, 20, 20, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--line);
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  font-family: var(--mf);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kraft);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand span.dot { width: 8px; height: 8px; background: var(--red); display: inline-block; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav-links a {
+  font-family: var(--mf);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg);
+  text-decoration: none;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  transition: 0.15s;
+}
+.nav-links a:hover { border-color: var(--red); color: #fff; background: var(--red); }
+.controls { display: flex; align-items: center; gap: 8px; }
+.btn-mini {
+  font-family: var(--mf);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--bg3);
+  color: var(--fg);
+  border: 1px solid var(--fg);
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.btn-mini:hover { background: var(--fg); color: var(--bg); }
+.btn-mini.accent { background: var(--red); border-color: var(--red); color: #fff; }
+.cover {
+  position: relative;
+  min-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px 24px;
+  background-color: #5b5b5b;
+  border-bottom: 6px solid var(--red);
+  isolation: isolate;
+}
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(12,12,12,0.82) 0%, rgba(18,18,18,0.68) 60%, rgba(10,10,10,0.88) 100%);
+  z-index: -1;
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(90deg, transparent 0 24.85%, rgba(0,0,0,0.5) 24.85% 25%);
+}
+.crack { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.85; }
+.cover-inner { max-width: 1160px; width: 100%; margin: 0 auto; position: relative; z-index: 2; }
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mf);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--kraft);
+  border: 1px solid rgba(200,181,152,0.4);
+  padding: 6px 12px;
+  background: rgba(20,20,20,0.6);
+}
+h1 {
+  font-family: var(--hf);
+  font-weight: 700;
+  font-size: clamp(54px, 12vw, 156px);
+  line-height: 0.92;
+  text-transform: uppercase;
+  margin: 22px 0 20px;
+  color: #ece7dc;
+  text-shadow: 4px 4px 0 #000;
+}
+h1 span { display: block; color: var(--red); }
+.hero-sub { max-width: 640px; font-family: var(--mf); font-size: 15px; line-height: 1.65; color: #dcd6c8; margin: 0 0 28px; }
+.btn-primary {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--hf);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 15px 28px;
+  border: 3px solid #000;
+  box-shadow: 6px 6px 0 #000;
+}
+.btn-primary:hover { background: var(--red-hover); transform: translate(-2px, -2px); }
+.tag-stamp {
+  position: absolute;
+  right: 4%;
+  bottom: 6%;
+  transform: rotate(-6deg);
+  font-family: var(--hf);
+  font-weight: 700;
+  font-size: clamp(44px, 9vw, 118px);
+  line-height: 1;
+  color: rgba(233, 228, 218, 0.11);
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+.sec { max-width: 1160px; margin: 0 auto; padding: 72px 24px; }
+.lab { font-family: var(--mf); font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); margin: 0 0 12px; }
+h2 { font-family: var(--hf); font-weight: 700; font-size: clamp(36px, 6.5vw, 68px); line-height: 1; text-transform: uppercase; margin: 0 0 28px; }
+.kur { background: var(--bg2); border-bottom: 2px solid var(--line); }
+.kur-lead { font-family: var(--hf); font-size: clamp(22px, 3vw, 30px); line-height: 1.25; text-transform: uppercase; color: var(--kraft); margin: 0 0 32px; max-width: 920px; }
+.kur-grid { display: grid; gap: 28px; grid-template-columns: 1fr; }
+@media (min-width: 820px) { .kur-grid { grid-template-columns: 1fr 1fr; gap: 36px; } }
+.kur-block { background: rgba(20, 20, 20, 0.55); border-left: 3px solid var(--red); padding: 20px 22px; }
+.kur-block h3 { font-family: var(--mf); font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--kraft); margin: 0 0 10px; }
+.kur-block p { margin: 0; font-size: 15px; color: #ded9ce; }
+.qs { display: grid; margin-top: 44px; border: 2px solid var(--fg); background: var(--bg); }
+@media (min-width: 760px) { .qs { grid-template-columns: 1fr 1fr; } }
+.qs-item { padding: 24px; border-bottom: 2px solid var(--fg); font-family: var(--mf); font-size: 14px; line-height: 1.6; }
+@media (min-width: 760px) { .qs-item:nth-child(odd) { border-right: 2px solid var(--fg); } .qs-item:nth-child(n+3) { border-bottom: 0; } }
+.qs-item:last-child { border-bottom: 0; }
+.qs-item b { display: block; font-family: var(--hf); font-size: 38px; line-height: 1; color: var(--red); margin-bottom: 10px; }
+.hall-intro { max-width: 820px; font-size: 16px; line-height: 1.7; padding: 18px 22px; border-left: 4px solid var(--red); background: rgba(0, 0, 0, 0.22); margin-bottom: 48px; }
+.hall2 .hall-intro { background: rgba(20, 20, 20, 0.08); border-left-color: #141414; }
+.art-row { display: grid; gap: 28px; padding: 48px 0; border-top: 2px solid var(--line); align-items: start; }
+.art-row:first-of-type { border-top: 0; padding-top: 0; }
+@media (min-width: 860px) {
+  .art-row { grid-template-columns: 1.05fr 1fr; gap: 44px; }
+  .art-row.rev { grid-template-columns: 1fr 1.05fr; }
+  .art-row.rev .art-frame { order: 2; }
+}
+.art-frame { background: #1b1b1b; border: 2px solid var(--line); padding: 12px; box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+.hall2 .art-frame { background: #b7a384; border-color: #141414; box-shadow: 8px 8px 0 rgba(20,20,20,0.28); }
+.fin .art-frame { background: #141414; border-color: var(--red); box-shadow: 10px 10px 0 rgba(184, 51, 42, 0.25); }
+.art-img-wrap { position: relative; width: 100%; aspect-ratio: 3 / 4; background: #26231f; overflow: hidden; cursor: zoom-in; display: flex; align-items: center; justify-content: center; }
+.art-img-wrap.landscape { aspect-ratio: 4 / 3; }
+.art-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.art-placeholder { position: absolute; inset: 0; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle at center, #38322a 0%, #221f1b 100%); color: var(--kraft); font-family: var(--mf); font-size: 12px; gap: 10px; }
+.art-placeholder strong { font-family: var(--hf); font-size: 32px; color: var(--red); }
+.art-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; font-family: var(--mf); font-size: 11px; }
+.art-toolbar button, .art-toolbar label { background: transparent; border: 1px solid currentColor; color: inherit; padding: 4px 9px; cursor: pointer; font-family: var(--mf); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+.art-toolbar button:hover, .art-toolbar label:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.art-meta .num { font-family: var(--hf); font-weight: 700; font-size: 52px; line-height: 1; color: var(--red); display: block; margin-bottom: 6px; }
+.art-meta h3 { font-family: var(--hf); font-weight: 700; font-size: clamp(24px, 3vw, 32px); line-height: 1.12; text-transform: uppercase; margin: 0 0 8px; }
+.art-spec { font-family: var(--mf); font-size: 12px; color: var(--mute); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 14px; }
+.hall2 .art-spec { color: #4a4236; }
+.art-thesis { font-family: var(--mf); font-size: 13.5px; line-height: 1.55; color: var(--kraft); border-left: 4px solid var(--red); padding-left: 14px; margin-bottom: 16px; }
+.hall2 .art-thesis { color: #141414; border-left-color: #141414; }
+.art-note { font-size: 15px; line-height: 1.7; margin: 0 0 14px; }
+.cur-tag { display: inline-block; font-family: var(--mf); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; padding: 4px 8px; border: 1px dashed var(--line); color: var(--mute); }
+.hall2 .cur-tag { border-color: #5c5243; color: #3b342b; }
+.hall2 { background: var(--kraft); color: #141414; border-top: 6px solid #141414; border-bottom: 6px solid var(--red); }
+.hall2 .lab { color: #8c231c; }
+.hall2 .art-row { border-top-color: rgba(20,20,20,0.28); }
+.fin { background: #0b0b0b; color: #e9e4da; border-bottom: 2px solid var(--line); }
+.two-col { display: grid; gap: 40px; }
+@media (min-width: 840px) { .two-col { grid-template-columns: 1fr 1.15fr; gap: 48px; } }
+.panel-box { background: var(--bg2); border: 2px solid var(--line); padding: 28px; }
+.panel-box h3 { font-family: var(--hf); font-size: 28px; text-transform: uppercase; color: var(--kraft); margin: 0 0 14px; }
+.artist-quote { margin: 18px 0; padding: 18px 20px; background: #141414; border-left: 4px solid var(--red); font-family: var(--mf); font-size: 13.5px; line-height: 1.7; color: #ebe6dc; }
+.artist-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.artist-badges span { font-family: var(--mf); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; padding: 5px 10px; background: #141414; border: 1px solid var(--kraft); color: var(--kraft); }
+.afterword { background: var(--bg2); border-top: 6px solid var(--red); }
+.end-statement { font-family: var(--hf); font-weight: 700; font-size: clamp(26px, 4.4vw, 44px); line-height: 1.15; text-transform: uppercase; max-width: 28em; margin: 0 0 24px; }
+.end-statement span { color: var(--red); }
+.colophon { font-family: var(--mf); font-size: 12px; color: var(--mute); border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer { padding: 28px 20px; text-align: center; font-family: var(--mf); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); background: #0e0e0e; }
+#lb { position: fixed; inset: 0; z-index: 100; background: rgba(8, 8, 8, 0.96); display: none; grid-template-columns: 1fr; overflow-y: auto; }
+#lb.on { display: grid; }
+@media (min-width: 900px) { #lb.on { grid-template-columns: 1.4fr 0.9fr; overflow: hidden; } }
+.lb-stage { position: relative; display: flex; align-items: center; justify-content: center; padding: 24px; min-height: 55vh; overflow: hidden; cursor: zoom-in; }
+.lb-stage.zoomed { cursor: zoom-out; }
+.lb-stage img { max-width: 100%; max-height: 86vh; object-fit: contain; transition: transform 0.12s ease-out; }
+.lb-stage.zoomed img { transform: scale(2.1); }
+.lb-side { background: #181818; border-left: 2px solid var(--line); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
+.lb-nav { display: flex; gap: 8px; margin-bottom: 20px; }
+.lb-nav button { background: #262626; color: var(--fg); border: 1px solid var(--line); padding: 8px 14px; font-family: var(--mf); font-size: 12px; cursor: pointer; }
+.lb-nav button:hover { background: var(--red); border-color: var(--red); color: #fff; }
+#deck { position: fixed; right: 16px; bottom: 16px; width: min(420px, calc(100vw - 32px)); max-height: 78vh; overflow-y: auto; background: #141414; border: 2px solid var(--red); box-shadow: 0 18px 48px rgba(0,0,0,0.85); padding: 20px; z-index: 90; display: none; }
+#deck.on { display: block; }
+.timer-row { display: flex; align-items: center; justify-content: space-between; background: #222; padding: 10px 14px; margin-bottom: 14px; font-family: var(--mf); }
+.timer-val { font-size: 22px; font-weight: 700; color: var(--red); }
+.deck-step { border-left: 2px solid var(--kraft); padding-left: 12px; margin-bottom: 12px; font-size: 13px; }
+.deck-step strong { display: block; font-family: var(--mf); font-size: 11px; color: var(--kraft); text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="brand">
+    <span class="dot"></span>
+    <span class="en">NO RIGHT TO A FRAME · ZAKHAR STEPANOV</span>
+    <span class="ru">БЕЗ ПРАВА НА РАМУ · ЗАХАР СТЕПАНОВ</span>
+  </div>
+  <div class="nav-links">
+    <a href="#kur"><span class="en">Manifesto</span><span class="ru">Манифест</span></a>
+    <a href="#hall1"><span class="en">Hall I (01–03)</span><span class="ru">Зал I (01–03)</span></a>
+    <a href="#hall2"><span class="en">Hall II (04–07)</span><span class="ru">Зал II (04–07)</span></a>
+    <a href="#final"><span class="en">Finale (08)</span><span class="ru">Финал (08)</span></a>
+    <a href="#author"><span class="en">Artist</span><span class="ru">Художник</span></a>
+  </div>
+  <div class="controls">
+    <button class="btn-mini" id="langBtn" title="Switch language">RU / EN</button>
+    <button class="btn-mini accent" id="deckBtn">
+      <span class="en">Defense 15:00</span>
+      <span class="ru">Защита 15:00</span>
+    </button>
+  </div>
+</nav>
+
+<header class="cover noise" id="top">
+  <svg class="crack" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <polygon points="49.7,0 50.3,0 50.1,18 51.0,32 49.8,53 50.8,71 49.9,87 50.2,100 49.7,100 49.5,85 50.1,69 49.0,51 50.2,31 49.4,17" fill="#050505"/>
+    <path d="M50.1,32 L57,36 L62,43 M49.8,53 L42,58 L37,67 M50.8,71 L56,75 L59,82" stroke="#050505" stroke-width="0.25" fill="none"/>
+  </svg>
+  <div class="cover-inner">
+    <div class="kicker">
+      <span class="en">VIRTUAL EXHIBITION · 8 UNIQUE GRAPHIC WORKS · SAINT PETERSBURG</span>
+      <span class="ru">ВИРТУАЛЬНАЯ ВЫСТАВКА · 8 УНИКАЛЬНЫХ ГРАФИЧЕСКИХ РАБОТ · САНКТ-ПЕТЕРБУРГ</span>
+    </div>
+    <h1>
+      <span class="en">No Right<span>To A Frame</span></span>
+      <span class="ru">Без права<span>на раму</span></span>
+    </h1>
+    <p class="hero-sub en">
+      Architectural brutalism, post-Soviet street code, and the academic graphics of Zakhar Stepanov. Human faces drawn on raw packaging cardboard and sketchbook pages—placed beside red onions, morning porridge, and a Gucci belt.
+    </p>
+    <p class="hero-sub ru">
+      Архитектурный брутализм, постсоветский уличный код и академическая графика Захара Степанова. Человеческое лицо на упаковочном картоне и страницах скетчбука — рядом с сеткой красного лука, кашей и ремнём Gucci.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#kur">
+        <span class="en">Enter Exhibition →</span>
+        <span class="ru">Войти в экспозицию →</span>
+      </a>
+    </div>
+  </div>
+  <div class="tag-stamp">ZAKHAR / ЗАХАР</div>
+</header>
+
+<section class="kur" id="kur">
+  <div class="sec">
+    <p class="lab"><span class="en">Curatorial Statement</span><span class="ru">Кураторский манифест</span></p>
+    <h2><span class="en">Against Museum Immunity</span><span class="ru">Против музейной неприкосновенности</span></h2>
+    <p class="kur-lead en">
+      For centuries, classical portraiture relied on a cult of distance: gilded frames, calibrated spotlights, and institutional sanctity. This exhibition deliberately dismantles gallery sterility to ask an uncomfortable question: what is a human face worth when placed on the same tabletop as a mesh bag of red onions, a bowl of porridge, and a Gucci belt?
+    </p>
+    <p class="kur-lead ru">
+      Классический портрет веками строился на культе дистанции: золочёная рама, выверенный свет, неприкосновенность шедевра. Эта выставка намеренно ломает музейную стерильность и ставит неудобный вопрос: сколько стоит человеческое лицо, когда оно оказывается на одной столешнице с сеткой красного лука, миской каши и ремнём Gucci?
+    </p>
+
+    <div class="kur-grid">
+      <div class="kur-block">
+        <h3><span class="en">01 / Friction of the Support</span><span class="ru">01 / Трение носителя</span></h3>
+        <p class="en">Eight distinct graphic works by Saint Petersburg artist Zakhar Stepanov are executed not on archival cotton rag, but on cheap packaging board, brown kraft paper, and pocket sketchbook sheets. Rigorous academic draughtsmanship collides head-on with perishable, utilitarian surfaces.</p>
+        <p class="ru">Восемь уникальных графических листов петербургского художника Захара Степанова выполнены не на музейном хлопке, а на дешёвом упаковочном картоне, крафте и страницах скетчбуков. Строгий академический рисунок сталкивается здесь с недолговечностью бытового материала.</p>
+      </div>
+      <div class="kur-block">
+        <h3><span class="en">02 / Dialogue with Blok (1919)</span><span class="ru">02 / Диалог с Блоком (1919)</span></h3>
+        <p class="en">Beneath one of the kraft portraits lies Alexander Blok’s seminal 1919 essay “The Collapse of Humanism.” That single physical juxtaposition supplies the exhibition’s conceptual spine: if the humanist era that placed Man at the center of the universe has collapsed, what remains of the portrait genre?</p>
+        <p class="ru">Под одним из портретов на крафте лежит книга Александра Блока «Крушение гуманизма» (1919). Эта физическая деталь задаёт главный нерв экспозиции: если эпоха гуманизма, ставившая человека в центр мира, рухнула, что остаётся от портрета как жанра?</p>
+      </div>
+      <div class="kur-block">
+        <h3><span class="en">03 / The Monogram as Stamp</span><span class="ru">03 / Монограмма как штамп</span></h3>
+        <p class="en">Across the sheets recurs the artist’s angular geometric monogram (Z·Kh). Rather than functioning as an ornamental signature of bourgeois authorship, it acts like an inventory stamp or bureaucratic seal—certifying that a face has been logged into evidence.</p>
+        <p class="ru">На листах повторяется угловатая геометрическая монограмма автора (Z·Х). Она работает не как парадная подпись, украшающая шедевр, а как инвентарное клеймо или штамп на документе, фиксирующий, что лицо занесено в протокол.</p>
+      </div>
+      <div class="kur-block">
+        <h3><span class="en">04 / Reversing the Gaze</span><span class="ru">04 / Встречный взгляд</span></h3>
+        <p class="en">The exhibition route moves from domestic clutter and quiet alienation through erasure and seriality toward a point-blank confrontation. Stripped of glass and molding, these faces refuse passive consumption—turning the viewer into the observed subject.</p>
+        <p class="ru">Маршрут ведёт от бытовой прозы и тихого отчуждения через отсечение и серийность к прямому взгляду в упор. Лишённые стекла и багета, эти лица отказываются быть пассивным объектом созерцания — и сами начинают рассматривать зрителя.</p>
+      </div>
+    </div>
+
+    <div class="qs">
+      <div class="qs-item">
+        <b>01</b>
+        <span class="en">What is a human face worth when it shares the same plane with a bag of red onions, a bowl of porridge, and a Gucci belt?</span>
+        <span class="ru">Сколько стоит человеческое лицо, когда оно оказывается в одном ряду с сеткой красного лука, миской каши и ремнём Gucci?</span>
+      </div>
+      <div class="qs-item">
+        <b>02</b>
+        <span class="en">What remains of portraiture as a genre once the humanism that placed humanity at the center of the world has collapsed?</span>
+        <span class="ru">Что остаётся от портрета как жанра, если гуманизм, веками ставивший человека в центр мира, рухнул?</span>
+      </div>
+      <div class="qs-item">
+        <b>03</b>
+        <span class="en">Where is the border between “high art” behind museum glass and a spontaneous pencil study on scrap cardboard?</span>
+        <span class="ru">Где проходит граница между «высоким» искусством в раме и случайным наброском на куске упаковочного картона?</span>
+      </div>
+      <div class="qs-item">
+        <b>04</b>
+        <span class="en">Who is really looking at whom—the spectator at the drawing, or the tense, unframed witnesses from the sketchbook at the spectator?</span>
+        <span class="ru">Кто на кого смотрит на самом деле — зритель на портрет или напряжённые свидетели со страниц скетчбука на зрителя?</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HALL I -->
+<section class="hall1" id="hall1">
+  <div class="sec">
+    <p class="lab"><span class="en">Hall I · Works 01–03</span><span class="ru">Зал I · Работы 01–03</span></p>
+    <h2><span class="en">Everyday Life & The Collapse of Humanism</span><span class="ru">Быт и крушение гуманизма</span></h2>
+    <div class="hall-intro">
+      <span class="en"><strong>Curatorial Note — Hall I:</strong> The opening gallery establishes the spatial and philosophical tension of the show. Here, drawings are never isolated from the studio table, food, consumer status symbols, or literary theory. Each sheet asks how human presence survives amidst material clutter and silent social distance.</span>
+      <span class="ru"><strong>Кураторская заметка к Залу I:</strong> Первый зал задаёт пространственное и философское напряжение всей выставки. Рисунок здесь не оторван от кухонного стола, еды, статусных вещей и философского текста. Каждый лист проверяет, как человеческое присутствие выживает среди бытового шума и немой дистанции.</span>
+    </div>
+    <div id="grid-hall1"></div>
+  </div>
+</section>
+
+<!-- HALL II -->
+<section class="hall2" id="hall2">
+  <div class="sec">
+    <p class="lab"><span class="en">Hall II · Works 04–07</span><span class="ru">Зал II · Работы 04–07</span></p>
+    <h2><span class="en">Censorship, Seriality & Dissolving into Cardboard</span><span class="ru">Цензура, серийность и фактура картона</span></h2>
+    <div class="hall-intro">
+      <span class="en"><strong>Curatorial Note — Hall II:</strong> Set against a raw kraft-paper backdrop, the second hall investigates how identity is cropped, caught mid-turn, multiplied in studio attempts, or dissolved into the texture of its support. Instead of producing a single definitive “masterpiece,” Stepanov exposes the raw process—where every sheet reveals a different psychological state.</span>
+      <span class="ru"><strong>Кураторская заметка к Залу II:</strong> На фоне фактурного крафта второй зал исследует, как идентичность обрезается краем листа, застигается в полуобороте, расслаивается в повторах или растворяется в волокнах картона. Вместо канонического «шедевра» Степанов обнажает сам процесс поиска, где каждый лист фиксирует новое психологическое состояние.</span>
+    </div>
+    <div id="grid-hall2"></div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="fin" id="final">
+  <div class="sec">
+    <p class="lab"><span class="en">Finale · Work 08</span><span class="ru">Финал · Работа 08</span></p>
+    <h2><span class="en">Point-Blank Gaze</span><span class="ru">Взгляд в упор</span></h2>
+    <div class="hall-intro">
+      <span class="en"><strong>Curatorial Note — Finale:</strong> The exhibition culminates in a single isolated sheet on rough grey cardboard. All domestic props, books, and multiple studies fall away, leaving an unmediated encounter between subject and viewer.</span>
+      <span class="ru"><strong>Кураторская заметка к Финалу:</strong> Выставка завершается одним изолированным листом на грубом сером картоне. Бытовые предметы, книги и серии набросков исчезают — остаётся прямой контакт между моделью и зрителем без посредников.</span>
+    </div>
+    <div id="grid-final"></div>
+  </div>
+</section>
+
+<!-- WHY VIRTUAL & ARTIST STATEMENT -->
+<section class="why" id="why">
+  <div class="sec two-col">
+    <div class="panel-box">
+      <p class="lab"><span class="en">Exhibition Format</span><span class="ru">О формате</span></p>
+      <h3><span class="en">Why Virtual? An Exhibition Without Glass</span><span class="ru">Почему виртуально? Выставка без стекла</span></h3>
+      <p class="en">In a traditional museum, a portrait is insulated by anti-reflective glass, heavy molding, velvet ropes, and gallery guards. In a digital exhibition space, every barrier is removed: the viewer can zoom straight into the fibers of corrugated cardboard, the smudge of a kneaded eraser, and the sharp graphite stroke of the artist’s monogram.</p>
+      <p class="ru">В традиционном музее портрет защищён антибликовым стеклом, тяжёлым багетом, ограждением и смотрителем. В виртуальном пространстве все барьеры сняты: зритель может приблизить лист до волокон упаковочного картона, следа клячки и острого графитового штриха авторской монограммы.</p>
+      <p class="en">Because the physical supports—packaging board, kraft, pocket sketchbooks—are inherently fragile and anti-monumental, the screen preserves their raw immediacy without turning them into bourgeois fetishes.</p>
+      <p class="ru">Поскольку сами носители — упаковочный картон, крафт, карманные скетчбуки — хрупки и антимонументальны, экран сохраняет их живую непосредственность, не превращая в буржуазный фетиш.</p>
+    </div>
+
+    <div class="panel-box" id="author">
+      <p class="lab"><span class="en">Artist Statement & Biography</span><span class="ru">Об авторе · Прямая речь</span></p>
+      <h3><span class="en">Zakhar Alekseevich Stepanov</span><span class="ru">Степанов Захар Алексеевич</span></h3>
+      <blockquote class="artist-quote">
+        <span class="en">“My name is Zakhar Alekseevich Stepanov, I am 27 years old, and I am an independent artist from Saint Petersburg. Having progressed from art school to the Lyceum at the Ilya Repin Academy of Arts, and then completing two years of study directly at the Imperial Academy of Arts, I chose to forge my own path—transitioning from an architecture student into an independent artist. My work is predominantly academic in style, where the human being always remains the central protagonist, and I consider conveying the inner character of the person depicted to be the most vital task of my art. Over the course of my artistic practice, I have also created paintings for Gosha Rubchinskiy, which are exhibited at his headquarters.”</span>
+        <span class="ru">«Степанов Захар Алексеевич, мне 27 лет, и я независимый художник из Санкт-Петербурга. Пройдя путь от художественной школы, школу при Академии художеств имени Репина и 2 курса обучения непосредственно в самой Императорской Академии, я решил пойти своим путём и переквалифицировался из студента-архитектора в независимого художника. Мои работы преимущественно академического стиля, где главным героем всегда остаётся человек, и самой важной задачей своего творчества я считаю передачу характера изображаемого человека. За время своего творческого пути рисовал картины для Гоши Рубчинского, которые выставлены в его штабе».</span>
+      </blockquote>
+      <div class="artist-badges">
+        <span>Saint Petersburg</span>
+        <span>Repin Academy of Arts</span>
+        <span>Academic Portraiture</span>
+        <span>Gosha Rubchinskiy HQ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFTERWORD -->
+<section class="afterword">
+  <div class="sec">
+    <p class="lab"><span class="en">Afterword</span><span class="ru">Послесловие</span></p>
+    <p class="end-statement en">
+      A face does not need a frame. <span>A frame needs a face.</span> What remains of the human being when humanism has collapsed? Only a gaze—and the question of who is looking at whom.
+    </p>
+    <p class="end-statement ru">
+      Лицо не нуждается в раме. <span>Рама нуждается в лице.</span> Что остаётся от человека, когда гуманизм рухнул? Только взгляд — и вопрос, кто на кого смотрит.
+    </p>
+    <div class="colophon">
+      <span>
+        <span class="en">Curatorial Project: “No Right to a Frame” · Artist: Zakhar Stepanov (St. Petersburg)</span>
+        <span class="ru">Кураторский проект: «Без права на раму» · Художник: Захар Степанов (Санкт-Петербург)</span>
+      </span>
+      <span>
+        <span class="en">8 Unique Works · Graphite, Liner, White Pencil on Cardboard, Kraft & Sketchbook Paper</span>
+        <span class="ru">8 уникальных работ · Графит, линер, белый карандаш на картоне, крафте и бумаге скетчбука</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="en">NO RIGHT TO A FRAME · VIRTUAL EXHIBITION · GRAPHICS BY ZAKHAR STEPANOV</span>
+  <span class="ru">БЕЗ ПРАВА НА РАМУ · ВИРТУАЛЬНАЯ ВЫСТАВКА · ГРАФИКА ЗАХАРА СТЕПАНОВА</span>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lb">
+  <div class="lb-stage" id="lbStage" title="Click to toggle 2x zoom">
+    <img id="lbImg" src="" alt="">
+  </div>
+  <div class="lb-side">
+    <div>
+      <div class="lb-nav">
+        <button id="lbPrev">← Prev</button>
+        <button id="lbNext">Next →</button>
+        <button id="lbZoom">2x Zoom</button>
+        <button id="lbClose">✕ Close</button>
+      </div>
+      <div class="art-meta" id="lbMeta"></div>
+    </div>
+    <div style="margin-top:20px; font-family:var(--mf); font-size:11px; color:var(--mute);">
+      <span class="en">Tip: Click image or press Z to inspect cardboard grain and monogram at 2x magnification.</span>
+      <span class="ru">Подсказка: нажмите на изображение или клавишу Z, чтобы рассмотреть фактуру картона и монограмму в 2x-увеличении.</span>
+    </div>
+  </div>
+</div>
+
+<!-- 15-MINUTE DEFENSE DECK -->
+<div id="deck">
+  <div class="timer-row">
+    <div>
+      <div style="font-size:10px; color:var(--mute);">PRESENTATION TIMER</div>
+      <div class="timer-val" id="timerDisplay">15:00</div>
+    </div>
+    <div style="display:flex; gap:6px;">
+      <button class="btn-mini" id="timerStart">Start</button>
+      <button class="btn-mini" id="timerReset">Reset</button>
+      <button class="btn-mini" id="deckClose">✕</button>
+    </div>
+  </div>
+  <div class="deck-step">
+    <strong>00:00 – 02:30 · Hook & Concept</strong>
+    <span class="en">Introduce the anti-museum thesis: academic Repin-school draughtsmanship placed on scrap cardboard alongside red onions, porridge, and a Gucci belt.</span>
+    <span class="ru">Вход в концепцию: академическая школа Репина на упаковочном картоне рядом с красным луком, кашей и ремнём Gucci.</span>
+  </div>
+  <div class="deck-step">
+    <strong>02:30 – 06:00 · Hall I (Works 01–03)</strong>
+    <span class="en">Walk through Work 01 (commodity vs. figure on the studio table), Work 02 (Alexander Blok’s “The Collapse of Humanism” beneath the portrait), and Work 03 (alienation at the table).</span>
+    <span class="ru">Разбор Зала I: №01 (товар и фигура на столе), №02 (том А. Блока «Крушение гуманизма» как диагноз эпохе), №03 (тихое отчуждение за столом).</span>
+  </div>
+  <div class="deck-step">
+    <strong>06:00 – 10:00 · Hall II (Works 04–07)</strong>
+    <span class="en">Highlight censorship line (04), guarded over-the-shoulder glance in sketchbook (05), three-fold process study (06), and dissolution into kraft texture (07).</span>
+    <span class="ru">Зал II: линия цензуры (04), настороженный взгляд через плечо в скетчбуке (05), три попытки ухватить лицо (06) и растворение в фактуре крафта (07).</span>
+  </div>
+  <div class="deck-step">
+    <strong>10:00 – 12:30 · Finale (08) & Artist Bio</strong>
+    <span class="en">Open Work 08 in 2x zoom. Present Zakhar Stepanov’s background (Repin Lyceum, Imperial Academy of Arts, works in Gosha Rubchinskiy’s HQ).</span>
+    <span class="ru">Финал (№08) в 2x-увеличении и представление автора: Захар Степанов (лицей им. Репина, Академия художеств, работы в штабе Гоши Рубчинского).</span>
+  </div>
+  <div class="deck-step" style="margin-bottom:0;">
+    <strong>12:30 – 15:00 · Why Virtual & Q&A</strong>
+    <span class="en">Conclude with why digital space removes glass and frame, returning the final question to the jury: who is looking at whom?</span>
+    <span class="ru">Итог: почему виртуальный формат убирает стекло и раму, и финальный вопрос аудитории — кто на кого смотрит?</span>
+  </div>
+</div>
+
+<script>
+const WORKS = [
+  {
+    id: "01",
+    hall: "hall1",
+    file: "01.jpg",
+    landscape: false,
+    titleEn: "Still Life with Figure Study, Red Onions, Porridge, and Gucci Belt",
+    titleRu: "Натюрморт с наброском фигуры, красным луком, кашей и ремнём Gucci",
+    specEn: "Graphite on paper, domestic studio table · 2024–2025",
+    specRu: "Графитный рисунок, бумага, рабочий стол · 2024–2025",
+    thesisEn: "Prologue: a provocative collision between classical figure drawing, everyday food, and luxury consumption.",
+    thesisRu: "Завязка экспозиции: провокационное столкновение академического рисунка с бытовой едой и символами потребления.",
+    noteEn: "Here the drawing is never separated from life. A faceless pencil study of a standing figure in a peaked cap and shorts lies directly on a kitchen table surrounded by everything normally cropped out of museum catalogs: Koh-i-Noor pencils, kneaded erasers, a utility knife, a glass of water, a bowl of porridge with nuts, and a mesh bag of red onions. Beside them lies a black belt with a silver Gucci buckle—and a sketchbook page testing a block letter 'P'. The market price of commodities and the value of a human figure share a single tabletop.",
+    noteRu: "Рисунок здесь не отделён от жизни. Безликий набросок фигуры в фуражке и шортах лежит прямо на кухонном столе в окружении всего, что обычно остаётся за кадром: карандашей Koh-i-Noor, клячки, канцелярского ножа, стакана воды, миски каши с орехами и сетки красного лука. Рядом — чёрный ремень с пряжкой Gucci и эскиз буквы «П» на листе альбома. Цена вещей и цена человека выложены на одну столешницу.",
+    tagEn: "Curatorial Focus: Commodity vs. Academic Form",
+    tagRu: "Фокус куратора: товар и академическая форма"
+  },
+  {
+    id: "02",
+    hall: "hall1",
+    file: "02.jpg",
+    landscape: false,
+    titleEn: "Portrait of a Youth on Kraft with Blok’s “The Collapse of Humanism”",
+    titleRu: "Портрет юноши на крафте с томиком А. Блока «Крушение гуманизма»",
+    specEn: "Graphite and white pencil on kraft board · Shelf installation",
+    specRu: "Графит, белый карандаш, крафт-картон · Полка",
+    thesisEn: "Conceptual core: Alexander Blok’s 1919 treatise placed directly beneath the portrait turns an academic study into a historical diagnosis.",
+    thesisRu: "Концептуальный центр: книга Блока под листом графики превращает портрет в философский диагноз эпохе.",
+    noteEn: "A young man with curly hair gazes straight ahead, his collared shirt sketched in bare outline. The kraft board rests on a metal shelf directly behind an embossed white volume of Alexander Blok’s 'The Collapse of Humanism.' White chalk highlights pull the face out of the raw brown cardboard, while the body remains unfinished contour—suggesting that the human figure persists even as the humanist world around it dissolves.",
+    noteRu: "Юноша с кудрявой шапкой волос смотрит прямо, рубаха с погонами едва намечена контуром. Картон стоит на полке, а перед ним лежит белая рельефная книга Александра Блока «Крушение гуманизма». Белый карандаш вытягивает лицо из серо-коричневого фона, но тело остаётся на уровне линии: человек ещё здесь, а мира вокруг него уже нет.",
+    tagEn: "Curatorial Focus: Philosophical Anchor (Blok, 1919)",
+    tagRu: "Фокус куратора: философский нерв (А. Блок, 1919)"
+  },
+  {
+    id: "03",
+    hall: "hall1",
+    file: "03.jpg",
+    landscape: true,
+    titleEn: "Two at the Table (Absence of Celebration)",
+    titleRu: "Двое за столом (Отсутствие праздника)",
+    specEn: "Black liner on grey packaging cardboard · Signed with Z·Kh monogram",
+    specRu: "Чёрный линер, серый упаковочный картон · Монограмма Z·Х",
+    thesisEn: "Scene of alienation: a domestic gathering stripped of warmth, capturing silent psychological distance.",
+    thesisRu: "Сцена отчуждения: бытовое застолье, лишённое тепла и торжественности; фиксация молчаливой дистанции.",
+    noteEn: "A long table holds a bottle, glasses, and jars. At opposite ends sit two figures: on the left, a woman holding a glass; on the right, a man in glasses staring downward into his hands. Though seated along a single horizontal axis, their gazes never meet. Drawn in nervous, broken ink lines without tonal shading, the sheet records a suspended moment where celebration has evaporated, leaving only furniture and distance.",
+    noteRu: "Длинный стол, на нём — бутылка, стаканы, банка. По краям двое: слева женщина с бокалом, справа мужчина в очках, опустивший взгляд в ладони. Они сидят на одной линии, но друг на друга не смотрят. Нервная, ломаная линия линера без заливки фиксирует момент, когда праздник отменён и осталось только расстояние между людьми.",
+    tagEn: "Curatorial Focus: Horizontal Alienation",
+    tagRu: "Фокус куратора: горизонталь отчуждения"
+  },
+  {
+    id: "04",
+    hall: "hall2",
+    file: "04.jpg",
+    landscape: false,
+    titleEn: "Horizon / Censorship (Cropped Portrait)",
+    titleRu: "Горизонт / Цензура (Обрезанный портрет)",
+    specEn: "Graphite and black liner on grey cardboard · Monogram Z·Kh",
+    specRu: "Графит, чёрный линер, серый картон · Монограмма Z·Х",
+    thesisEn: "Working with the frame edge: an abrupt horizontal cut denies classical closure.",
+    thesisRu: "Работа с границей кадра: намеренное отсечение фигуры как отказ от парадной завершённости.",
+    noteEn: "A young woman with bangs in a dark turtleneck is rendered with delicate facial modeling, while her torso dissolves into dense vertical graphite hatching that terminates abruptly. A single unbroken black ink line slices horizontally across the cardboard like a censor’s redaction bar, right beside the geometric monogram. Below that line remain only ghost traces—proving that visual closure belongs to frames, and here there is none.",
+    noteRu: "Девушка с чёлкой в тёмной водолазке проработана тонко, а фигура ниже плеч превращена в плотную вертикальную штриховку, которая резко обрывается. Сквозь весь лист проходит одна непрерывная чёрная линия — горизонт, режущий портрет как строка цензора рядом с монограммой. Ниже линии остаются лишь призрачные следы карандаша.",
+    tagEn: "Curatorial Focus: The Censor’s Horizon",
+    tagRu: "Фокус куратора: линия цензора"
+  },
+  {
+    id: "05",
+    hall: "hall2",
+    file: "05.jpg",
+    landscape: false,
+    titleEn: "Over-the-Shoulder Glance (Sketchbook Study)",
+    titleRu: "Взгляд через плечо (Набросок в скетчбуке)",
+    specEn: "Graphite on warm sketchbook paper with ribbon bookmark · Monogram Z·Kh",
+    specRu: "Графит, тёплая бумага скетчбука с закладкой · Монограмма Z·Х",
+    thesisEn: "Caught mid-turn: a guarded, instantaneous look over the shoulder that resists posed theatricality.",
+    thesisRu: "Взгляд врасплох: настороженный оборот через плечо, лишённый парадной театральности.",
+    noteEn: "Drawn on an open cream sketchbook page beside its white ribbon bookmark, a young woman with braided hair turns back over her shoulder. Her garment is left as a bare, weightless contour while all graphic tension is concentrated in her eyes and parted lips. Stamped with the Z·Kh monogram at bottom left, the study captures an unguarded human reaction—as if the subject noticed she was being watched.",
+    noteRu: "На развороте кремового скетчбука рядом с белой закладкой-ляссе девушка с забранными в косички волосами оборачивается через плечо. Одежда оставлена лёгким, почти невесомым контуром, а вся плотность штриха собрана в глазах и губах. Отмеченный монограммой Z·Х в нижнем левом углу, набросок фиксирует живую реакцию человека, заметившего взгляд со стороны.",
+    tagEn: "Curatorial Focus: Unguarded Presence",
+    tagRu: "Фокус куратора: взгляд врасплох"
+  },
+  {
+    id: "06",
+    hall: "hall2",
+    file: "06.jpg",
+    landscape: false,
+    titleEn: "Three Attempts to Catch a Face",
+    titleRu: "Три попытки ухватить лицо",
+    specEn: "Graphite and faint watercolor wash in sketchbook · Monogram Z·Kh",
+    specRu: "Графит, лёгкая акварельная подложка, скетчбук · Монограмма Z·Х",
+    thesisEn: "Seriality and process: three iterations of the same head refuse to canonize any single version as final.",
+    thesisRu: "Серийность и поиск: процессуальность рисунка, где ни один вариант не канонизируется как «финальный».",
+    noteEn: "On a sketchbook spread stained with pale blue-grey wash, the same three-quarter profile appears three times: a faint spectral contour at top, a high-contrast chiaroscuro study on the right, and a softer, grounded portrait at bottom left stamped with the artist’s monogram. None is declared definitive. The sheet reveals portraiture not as a monument, but as an ongoing struggle to hold a likeness.",
+    noteRu: "На странице скетчбука с бледным акварельным пятном один и тот же поворот головы повторён трижды: сверху — едва уловимый контур, справа — резкая светотень, слева внизу — более собранный вариант с авторской монограммой. Ни один не выбран главным: портрет здесь предстаёт не как монумент, а как серия попыток удержать живое лицо.",
+    tagEn: "Curatorial Focus: Serial Process Over Masterpiece",
+    tagRu: "Фокус куратора: процесс вместо канона"
+  },
+  {
+    id: "07",
+    hall: "hall2",
+    file: "07.jpg",
+    landscape: false,
+    titleEn: "Profile on Kraft (Coexistence with Material)",
+    titleRu: "Профиль на крафте (Равенство с материалом)",
+    specEn: "Graphite on brown packaging cardboard · Monogram Z·Kh",
+    specRu: "Графит, коричневый упаковочный картон · Монограмма Z·Х",
+    thesisEn: "Dissolving boundaries: human skin and raw cardboard fibers occupy the exact same visual hierarchy.",
+    thesisRu: "Растворение границ: человек и пятна упаковочного картона работают на равных правах.",
+    noteEn: "A three-quarter profile drawn on speckled brown packaging board. While the eyes, nose, and lips are rendered with academic precision, the hair and collar fray into loose, open strokes that merge with the cardboard’s natural inclusions and surface scuffs. Anchored by the crisp Z·Kh stamp in the lower right corner, the portrait treats human presence and raw industrial pulp as equals.",
+    noteRu: "Профиль девушки на коричневом упаковочном картоне. Лицо прорисовано с академической точностью, тогда как волосы и воротник распадаются на свободные штрихи, сливаясь с вкраплениями и потёртостями картона. В правом нижнем углу стоит чёткая монограмма Z·Х — человек и грубый материал здесь уравнены в правах.",
+    tagEn: "Curatorial Focus: Figure & Raw Pulp",
+    tagRu: "Фокус куратора: лицо и фактура картона"
+  },
+  {
+    id: "08",
+    hall: "final",
+    file: "08.jpg",
+    landscape: false,
+    titleEn: "Point-Blank Gaze (Spontaneous Study on Grey Cardboard)",
+    titleRu: "Взгляд в упор (Спонтанный эскиз на сером картоне)",
+    specEn: "Graphite on rough grey packaging cardboard · Unframed finale",
+    specRu: "Графит, грубый серый картон · Финал без рамы",
+    thesisEn: "Exhibition finale: direct, unmediated eye contact with the viewer without the protection of glass or molding.",
+    thesisRu: "Финал маршрута: прямой, некомфортный контакт со зрителем без защиты стекла и багета.",
+    noteEn: "A three-quarter head of a young man emerges from coarse grey cardboard. The eyes and brow are rendered with dense, penetrating graphite, while hair, neck, and shoulders dissolve into a soft smoky mist of rapid strokes. Executed spontaneously without ground preparation, this sheet leaves no glass, frame, or museum distance between portrait and spectator—returning the final question directly to you: who is looking at whom?",
+    noteRu: "Голова молодого человека в три четверти проступает прямо из грубого серого картона. Глаза и взгляд проработаны плотным, сосредоточенным графитом, тогда как волосы, шея и плечи тают в мягкой дымке быстрых штрихов. Сделанный спонтанно, без грунта и подготовки, этот лист не оставляет ни стекла, ни багета, ни дистанции: последний вопрос выставки возвращается к вам — кто на кого смотрит?",
+    tagEn: "Curatorial Focus: Direct Confrontation",
+    tagRu: "Фокус куратора: прямой контакт"
+  }
+];
+
+const DB_NAME = "NoRightToAFrameDB_v2";
+const STORE_NAME = "artworks";
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore(STORE_NAME);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function savePhoto(id, dataUrl) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, "readwrite");
+    tx.objectStore(STORE_NAME).put(dataUrl, id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function loadPhoto(id) {
+  const db = await openDB();
+  return new Promise((resolve) => {
+    const tx = db.transaction(STORE_NAME, "readonly");
+    const req = tx.objectStore(STORE_NAME).get(id);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => resolve(null);
+  });
+}
+
+const resolvedSrc = {};
+
+function renderExhibition() {
+  const containers = {
+    hall1: document.getElementById("grid-hall1"),
+    hall2: document.getElementById("grid-hall2"),
+    final: document.getElementById("grid-final")
+  };
+  Object.values(containers).forEach(el => el.innerHTML = "");
+
+  WORKS.forEach((w, idx) => {
+    const isRev = (w.hall === "hall1" && idx % 2 === 1) || (w.hall === "hall2" && idx % 2 === 0);
+    const row = document.createElement("article");
+    row.className = "art-row" + (isRev ? " rev" : "");
+    row.innerHTML = `
+      <div class="art-frame">
+        <div class="art-img-wrap ${w.landscape ? "landscape" : ""}" data-idx="${idx}">
+          <div class="art-placeholder" id="ph-${w.id}">
+            <strong>№${w.id}</strong>
+            <span>${w.file}</span>
+            <span class="en">Place "${w.file}" next to index.html or click "Load Photo" below</span>
+            <span class="ru">Положите файл «${w.file}» рядом с index.html или нажмите «Загрузить фото»</span>
+          </div>
+          <img id="img-${w.id}" src="${w.file}" alt="${w.titleEn}" style="display:none;">
+        </div>
+        <div class="art-toolbar">
+          <label>
+            <input type="file" accept="image/*" data-upload="${w.id}" style="display:none;">
+            <span class="en">Load Photo (${w.file})</span>
+            <span class="ru">Загрузить фото (${w.file})</span>
+          </label>
+          <button type="button" data-open="${idx}">
+            <span class="en">Inspect / 2x Zoom ↗</span>
+            <span class="ru">Открыть / Лупа 2x ↗</span>
+          </button>
+        </div>
+      </div>
+      <div class="art-meta">
+        <span class="num">№${w.id}</span>
+        <h3>
+          <span class="en">${w.titleEn}</span>
+          <span class="ru">${w.titleRu}</span>
+        </h3>
+        <div class="art-spec">
+          <span class="en">${w.specEn}</span>
+          <span class="ru">${w.specRu}</span>
+        </div>
+        <div class="art-thesis">
+          <span class="en">${w.thesisEn}</span>
+          <span class="ru">${w.thesisRu}</span>
+        </div>
+        <p class="art-note">
+          <span class="en">${w.noteEn}</span>
+          <span class="ru">${w.noteRu}</span>
+        </p>
+        <div class="cur-tag">
+          <span class="en">${w.tagEn}</span>
+          <span class="ru">${w.tagRu}</span>
+        </div>
+      </div>
+    `;
+    containers[w.hall].appendChild(row);
+
+    const imgEl = row.querySelector(`#img-${w.id}`);
+    const phEl = row.querySelector(`#ph-${w.id}`);
+
+    imgEl.onload = () => {
+      imgEl.style.display = "block";
+      phEl.style.display = "none";
+      resolvedSrc[w.id] = imgEl.src;
+    };
+    imgEl.onerror = async () => {
+      const saved = await loadPhoto(w.id);
+      if (saved) imgEl.src = saved;
+    };
+    loadPhoto(w.id).then(saved => {
+      if (saved) imgEl.src = saved;
+    });
+  });
+}
+
+renderExhibition();
+
+document.addEventListener("change", (e) => {
+  const id = e.target.getAttribute("data-upload");
+  if (!id || !e.target.files || !e.target.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = async (ev) => {
+    const dataUrl = ev.target.result;
+    await savePhoto(id, dataUrl);
+    const imgEl = document.getElementById(`img-${id}`);
+    if (imgEl) imgEl.src = dataUrl;
+  };
+  reader.readAsDataURL(e.target.files[0]);
+});
+
+let currentIdx = 0;
+const lb = document.getElementById("lb");
+const lbStage = document.getElementById("lbStage");
+const lbImg = document.getElementById("lbImg");
+const lbMeta = document.getElementById("lbMeta");
+
+function openLightbox(idx) {
+  currentIdx = (idx + WORKS.length) % WORKS.length;
+  const w = WORKS[currentIdx];
+  const imgEl = document.getElementById(`img-${w.id}`);
+  lbImg.src = resolvedSrc[w.id] || (imgEl ? imgEl.src : w.file);
+  lbStage.classList.remove("zoomed");
+  lbImg.style.transformOrigin = "50% 50%";
+  lbMeta.innerHTML = `
+    <span class="num">№${w.id}</span>
+    <h3><span class="en">${w.titleEn}</span><span class="ru">${w.titleRu}</span></h3>
+    <div class="art-spec"><span class="en">${w.specEn}</span><span class="ru">${w.specRu}</span></div>
+    <div class="art-thesis"><span class="en">${w.thesisEn}</span><span class="ru">${w.thesisRu}</span></div>
+    <p class="art-note"><span class="en">${w.noteEn}</span><span class="ru">${w.noteRu}</span></p>
+    <div class="cur-tag"><span class="en">${w.tagEn}</span><span class="ru">${w.tagRu}</span></div>
+  `;
+  lb.classList.add("on");
+}
+
+document.addEventListener("click", (e) => {
+  const wrap = e.target.closest(".art-img-wrap");
+  if (wrap) openLightbox(Number(wrap.dataset.idx));
+  const openBtn = e.target.closest("[data-open]");
+  if (openBtn) openLightbox(Number(openBtn.dataset.open));
+});
+
+document.getElementById("lbClose").onclick = () => lb.classList.remove("on");
+document.getElementById("lbPrev").onclick = () => openLightbox(currentIdx - 1);
+document.getElementById("lbNext").onclick = () => openLightbox(currentIdx + 1);
+document.getElementById("lbZoom").onclick = () => lbStage.classList.toggle("zoomed");
+lbStage.onclick = () => lbStage.classList.toggle("zoomed");
+lbStage.onmousemove = (e) => {
+  if (!lbStage.classList.contains("zoomed")) return;
+  const r = lbStage.getBoundingClientRect();
+  const x = ((e.clientX - r.left) / r.width) * 100;
+  const y = ((e.clientY - r.top) / r.height) * 100;
+  lbImg.style.transformOrigin = `${x}% ${y}%`;
+};
+
+document.addEventListener("keydown", (e) => {
+  if (!lb.classList.contains("on")) return;
+  if (e.key === "Escape") lb.classList.remove("on");
+  if (e.key === "ArrowRight") openLightbox(currentIdx + 1);
+  if (e.key === "ArrowLeft") openLightbox(currentIdx - 1);
+  if (e.key.toLowerCase() === "z") lbStage.classList.toggle("zoomed");
+});
+
+document.getElementById("langBtn").onclick = () => {
+  const html = document.documentElement;
+  html.setAttribute("data-lang", html.getAttribute("data-lang") === "en" ? "ru" : "en");
+};
+
+const deck = document.getElementById("deck");
+document.getElementById("deckBtn").onclick = () => deck.classList.toggle("on");
+document.getElementById("deckClose").onclick = () => deck.classList.remove("on");
+
+let secondsLeft = 15 * 60;
+let timerInterval = null;
+const timerDisplay = document.getElementById("timerDisplay");
+function updateTimer() {
+  const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+  const s = String(secondsLeft % 60).padStart(2, "0");
+  timerDisplay.textContent = `${m}:${s}`;
+}
+document.getElementById("timerStart").onclick = function () {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    this.textContent = "Start";
+  } else {
+    this.textContent = "Pause";
+    timerInterval = setInterval(() => {
+      if (secondsLeft > 0) {
+        secondsLeft--;
+        updateTimer();
+      }
+    }, 1000);
+  }
+};
+document.getElementById("timerReset").onclick = () => {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  document.getElementById("timerStart").textContent = "Start";
+  secondsLeft = 15 * 60;
+  updateTimer();
+};
+</script>
+</body>
+</html>
